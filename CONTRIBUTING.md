@@ -41,6 +41,14 @@ Create:
 .grok/skills/<skill-name>/SKILL.md
 ```
 
+Add a row to [`docs/skills-registry.md`](docs/skills-registry.md).
+
+Run the validator before opening a PR:
+
+```bash
+scripts/validate-skills.sh
+```
+
 Use this frontmatter:
 
 ```yaml
@@ -87,6 +95,8 @@ If it needs examples, add:
 - [ ] I updated docs/examples if behavior changed.
 - [ ] New skills include `name`, `description`, `version`, and `author`.
 - [ ] New skills mention safety and verification when they run commands.
+- [ ] New or renamed skills are listed in `docs/skills-registry.md`.
+- [ ] `scripts/validate-skills.sh` passes locally.
 
 ## Code of Conduct
 

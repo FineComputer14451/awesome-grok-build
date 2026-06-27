@@ -38,18 +38,7 @@ grok inspect
 grok
 ```
 
-Copy the parts you need:
-
-```bash
-# Skills
-cp -R .grok/skills /path/to/your-project/.grok/
-
-# Agent instructions
-cp templates/AGENTS.fullstack.md /path/to/your-project/AGENTS.md
-
-# Ignore file
-cp templates/grokignore.default /path/to/your-project/.grokignore
-```
+Copy skills, AGENTS.md, and `.grokignore` into your project — see [`docs/install-skills.md`](docs/install-skills.md).
 
 Then open Grok and try:
 
@@ -59,25 +48,13 @@ Then open Grok and try:
 Use the repo-health-check skill and tell me the smallest safe PR we should ship first.
 ```
 
-Install all skills into any repo in one command:
-
-```bash
-rm -rf /tmp/awesome-grok-build && git clone --depth 1 https://github.com/DominikTobureto/awesome-grok-build.git /tmp/awesome-grok-build && mkdir -p .grok && cp -R /tmp/awesome-grok-build/.grok/skills .grok/
-```
-
-Windows PowerShell:
-
-```powershell
-Remove-Item -Recurse -Force "$env:TEMP\awesome-grok-build" -ErrorAction SilentlyContinue; git clone --depth 1 https://github.com/DominikTobureto/awesome-grok-build.git "$env:TEMP\awesome-grok-build"; New-Item -ItemType Directory -Force .grok; Copy-Item -Recurse -Force "$env:TEMP\awesome-grok-build\.grok\skills" ".grok\"
-```
-
 ## Contents
 
 - [Why This Repo Exists](#why-this-repo-exists)
 - [Official Resources](#official-resources)
 - [What Grok Build Does](#what-grok-build-does)
 - [Setup Guide](#setup-guide)
-- [Ready-to-Use Skills 12+](#ready-to-use-skills-12)
+- [Ready-to-Use Skills](#ready-to-use-skills)
 - [Skills & Hooks](#skills--hooks)
 - [AGENTS.md Templates](#agentsmd-templates)
 - [Project Templates](#project-templates)
@@ -135,34 +112,16 @@ For a practical walkthrough, see [`docs/grok-build-workflow-setup.md`](docs/grok
 
 It covers:
 
-- installing reusable `.grok/skills`;
+- installing reusable `.grok/skills` via [`docs/install-skills.md`](docs/install-skills.md);
 - choosing an AGENTS.md template;
 - adding a safe `.grokignore`;
 - checking what Grok Build discovers with `grok inspect`;
 - using Plan Mode before risky edits;
 - keeping hooks explicit and reviewable.
 
-## Ready-to-Use Skills 12+
+## Ready-to-Use Skills
 
-These are portable Grok Build skills you can copy into any project under `.grok/skills/`. Each skill includes YAML frontmatter (`name`, `description`, `version`, `author`), Plan Mode guidance, subagent/Arena-style workflows, human approval checkpoints, lint/test verification, and git hygiene.
-
-| Skill | What it does | Best first prompt |
-| --- | --- | --- |
-| [`repo-health-check`](.grok/skills/repo-health-check/SKILL.md) | Audits an unfamiliar repo and finds the smallest safe first PR. | `Use repo-health-check. Propose the smallest safe PR. Do not edit yet.` |
-| [`agentic-code-review`](.grok/skills/agentic-code-review/SKILL.md) | Reviews diffs for correctness, security, tests, perf, and regression risk. | `Use agentic-code-review on the current diff. Findings first.` |
-| [`python-expert`](.grok/skills/python-expert/SKILL.md) | Python, FastAPI, Django, Flask, pytest, typing, async, packaging. | `Use python-expert. Add a failing pytest first, then fix.` |
-| [`refactor-master`](.grok/skills/refactor-master/SKILL.md) | Behavior-preserving refactors with characterization tests and small diffs. | `Use refactor-master. Plan before editing.` |
-| [`git-github-flow`](.grok/skills/git-github-flow/SKILL.md) | Clean commits, PR descriptions, review response, merge readiness. | `Use git-github-flow. Prepare commit and PR text. Do not push.` |
-| [`research-agent`](.grok/skills/research-agent/SKILL.md) | Current web/X research, source-backed docs, ecosystem scanning. | `Use research-agent. Verify current facts and cite sources.` |
-| [`tdd-test-engineer`](.grok/skills/tdd-test-engineer/SKILL.md) | Test-first implementation, regression tests, flaky test debugging. | `Use tdd-test-engineer. Write the failing test first.` |
-| [`architecture-review`](.grok/skills/architecture-review/SKILL.md) | Clean/hexagonal/modular architecture, ADRs, data flow, boundaries. | `Use architecture-review. Compare options and recommend the smallest reversible plan.` |
-| [`security-audit`](.grok/skills/security-audit/SKILL.md) | Auth, permissions, injection, secrets, dependencies, hook safety. | `Use security-audit. Review this diff for exploitable paths.` |
-| [`performance-optimizer`](.grok/skills/performance-optimizer/SKILL.md) | p95/p99 latency, DB queries, frontend performance, profiling, caching. | `Use performance-optimizer. Measure first, then propose fixes.` |
-| [`frontend-ux-engineer`](.grok/skills/frontend-ux-engineer/SKILL.md) | Product UI, accessibility, responsive layout, states, visual QA. | `Use frontend-ux-engineer. Build the actual workflow, not a landing page.` |
-| [`nextjs-fullstack`](.grok/skills/nextjs-fullstack/SKILL.md) | Next.js App Router, RSC, server actions, auth, caching, full-stack features. | `Use nextjs-fullstack. Plan server/client boundaries before edits.` |
-| [`hooksmith`](.grok/skills/hooksmith/SKILL.md) | Safe hooks for lint, tests, notifications, command guards, trust review. | `Use hooksmith. Design a read-only post-edit lint hook.` |
-
-The skills are written to be copied into other projects and adapted to local conventions.
+This repo ships **13** portable skills under `.grok/skills/`. See the canonical registry in [`docs/skills-registry.md`](docs/skills-registry.md) for descriptions, prompts, and install steps.
 
 ## Skills & Hooks
 
@@ -293,19 +252,7 @@ Read AGENTS.md first. Follow the test commands exactly. Do not introduce new fra
 
 ## Comparison
 
-| Tool | Sweet spot | Strengths | Tradeoffs |
-| --- | --- | --- | --- |
-| **Grok Build** | Terminal-first agent orchestration | Plan approval, subagents, skills/plugins/hooks, AGENTS.md compatibility, headless mode, ACP, xAI ecosystem. | Early beta, access gated by subscription, smaller ecosystem, docs and hook/plugin conventions still maturing. |
-| **Claude Code** | Mature terminal agent for deep codebase work | Strong coding model, established skills/hooks/plugins/MCP ecosystem, widely adopted workflows. | Usage limits/cost can bite, vendor-specific conventions, parallel workflows depend on setup. |
-| **Cursor** | IDE-native agentic editing | Great editor UX, codebase index, background agents, rules, model choice, strong adoption. | Less terminal-native, remote background agents may affect data policies, can be noisy in large repos without rules. |
-| **Aider** | Open-source git-native pair programming | OSS, model-flexible, repo map, excellent git workflow, lint/test loop, scriptable. | Less "agent platform" out of the box, no native marketplace/subagent TUI experience like newer tools. |
-
-The short version:
-
-- Choose **Grok Build** when you want terminal-native multi-agent workflows and reusable agent capabilities.
-- Choose **Claude Code** when you want the most battle-tested terminal coding agent ecosystem.
-- Choose **Cursor** when you want the agent inside your editor all day.
-- Choose **Aider** when you want open-source, git-first, BYO-model coding assistance.
+See [`docs/comparison.md`](docs/comparison.md) for Grok Build vs Claude Code, Cursor, and Aider — strengths, tradeoffs, and practical recommendations.
 
 ## Contributing
 
