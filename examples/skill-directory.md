@@ -1,5 +1,7 @@
 # Skill Directory Pattern
 
+For the list of skills shipped in this repo, see [`docs/skills-registry.md`](../docs/skills-registry.md).
+
 Recommended structure:
 
 ```text

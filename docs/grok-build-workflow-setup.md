@@ -13,23 +13,7 @@ AGENTS.md
 
 ## 1. Install Skills
 
-From your project root:
-
-```bash
-rm -rf /tmp/awesome-grok-build
-git clone --depth 1 https://github.com/DominikTobureto/awesome-grok-build.git /tmp/awesome-grok-build
-mkdir -p .grok
-cp -R /tmp/awesome-grok-build/.grok/skills .grok/
-```
-
-Windows PowerShell:
-
-```powershell
-Remove-Item -Recurse -Force "$env:TEMP\awesome-grok-build" -ErrorAction SilentlyContinue
-git clone --depth 1 https://github.com/DominikTobureto/awesome-grok-build.git "$env:TEMP\awesome-grok-build"
-New-Item -ItemType Directory -Force .grok
-Copy-Item -Recurse -Force "$env:TEMP\awesome-grok-build\.grok\skills" ".grok\"
-```
+From your project root, follow [`install-skills.md`](install-skills.md) for the one-command, script, or manual copy options.
 
 ## 2. Add AGENTS.md
 

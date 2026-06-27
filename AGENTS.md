@@ -35,23 +35,7 @@ For fast-moving Grok Build information:
 
 ## Ready-to-Use Skills
 
-The repo currently ships these core skills:
-
-| Skill | Purpose |
-| --- | --- |
-| `repo-health-check` | First-pass repo audit and smallest safe PR selection. |
-| `agentic-code-review` | Senior review of diffs and PRs. |
-| `python-expert` | Python, FastAPI/Django/Flask, pytest, typing, async, packaging. |
-| `refactor-master` | Behavior-preserving refactors with characterization tests. |
-| `git-github-flow` | Commits, PRs, review response, changelogs, merge readiness. |
-| `research-agent` | Web/X research and source-backed docs updates. |
-| `tdd-test-engineer` | Test-first fixes, regression tests, flaky test debugging. |
-| `architecture-review` | Modular/clean/hexagonal architecture and ADR planning. |
-| `security-audit` | Auth, secrets, injection, dependencies, hook safety. |
-| `performance-optimizer` | Latency, queries, frontend perf, profiling, caching. |
-| `frontend-ux-engineer` | Product UI, accessibility, responsive states, visual QA. |
-| `nextjs-fullstack` | Next.js App Router, RSC, server actions, caching, auth. |
-| `hooksmith` | Safe Grok Build hook design and review. |
+The repo ships 13 core skills under `.grok/skills/`. The canonical registry is [`docs/skills-registry.md`](docs/skills-registry.md). When adding or renaming a skill, update that file and run `scripts/validate-skills.sh`.
 
 When editing skills, keep them portable. They should work when copied into another repo's `.grok/skills/` directory.
 
